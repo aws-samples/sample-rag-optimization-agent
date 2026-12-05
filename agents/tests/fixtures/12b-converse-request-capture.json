@@ -1,0 +1,40 @@
+{
+  "provenance": {
+    "task": "12b, prompt capture",
+    "kb_id": "EXAMPLEKB1",
+    "model": "claude-sonnet-v4.5",
+    "k": 5,
+    "search_type": "SEMANTIC",
+    "question": "What was Amazon's operating income in the third quarter of 2023?",
+    "method": "botocore BaseClient._make_api_call spy; no application code modified"
+  },
+  "retrieve": {
+    "retrievalQuery": {
+      "text": "What was Amazon's operating income in the third quarter of 2023?"
+    },
+    "numberOfResults": 5,
+    "overrideSearchType": "SEMANTIC"
+  },
+  "converse": {
+    "modelId": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
+    "inferenceConfig": {
+      "maxTokens": 32000
+    },
+    "additionalModelRequestFields": {
+      "thinking": {
+        "type": "disabled"
+      }
+    },
+    "system": [
+      {
+        "text": "\n<instruction>\nYour answer should ONLY be drawn from the contents in <context> tag, never include answers outside of the contents in <context> tag.\nWhen you have a response to say to the Human, you MUST use the format:\n\n```\n<final_answer>the final answer to the original input question</final_answer>\n```\n</instruction>\n"
+      }
+    ],
+    "user_message_chars": 13831,
+    "user_message_head": "\n<context>\n\n\n<document>\n<url></url><excerpt>AMAZON.COM ANNOUNCES THIRD QUARTER RESULTS\n\n SEATTLE\u2014(BUSINESS WIRE) October 26, 2023\u2014Amazon.com, Inc. (NASDAQ: AMZN) today announced financial results for its third quarter ended September 30, 2023.\n\n \u2022 Net sales increased 13% to $143.1 billion in the third quarter, compared with $127.1 billion in third quarter 2022. Excluding the $1.4 billion favorable impact from year-over-year changes in foreign exchange rates throughout the quarter, net sales increased 11% compared with third quarter 2022.\n\n \u2022 North America segment sales increased 11% year-over-year to $87.9 billion.\n\n \u2022 International segment sales increased 16% year-over-year to $32.1 billion, or increased 11% excluding changes in foreign exchange rates.\n\n \u2022 AWS segment sales increased 12% year-over-year to $23.1 billion.\n\n \u2022 Operating income increased to $11.2 billion in the third quarter, compared with $2.5 billion in third quarter 2022.\n\n \u2022 North America segment operating income was $4.3 billion, compared with an operating loss of $0.4 billion in third quarter 2022.\n\n \u2022 International segment operating loss was $0.1 billion, compared with an operating loss of $2.5 billion in third",
+    "user_message_tail": "tomers worldwide purchased more than 1 billion items on Amazon and saved nearly 70% more during the 11 days of deals compared to the same period in 2022. In the U.S., customers ordered more than 500 million items from independent sellers, most of which are small and medium-sized businesses, and millions of customers signed up for a Prime membership. Through the entire holiday season, customers purchased more items on Amazon than during any previous holiday season.   \u2022 Continued to delight customers with fast and convenient delivery.</excerpt>\n<score>0.22925014670193933</score>\n</document>\n</context>\n\n<question>Summarize the information provided in <context> above. If you are unable to summarize, respectfully say you don't have enough information. Don't try to make up an answer.</question>\n",
+    "question_present_in_user_message": false,
+    "question_present_in_system": false
+  },
+  "answer_head": "Based on the context provided, here is a summary of Amazon's financial results:\n\n**Third Quarter 2023 (ended September 30, 2023):**\n- Net sales increased 13% to $143.1 billion (11% excluding foreign exchange impact)\n- Operating income rose significantly to $11.2 billion from $2.5 billion in Q3 2022\n- Net income increased to $9.9 billion ($0.94 per share) from $2.9 billion ($0.28 per share) in Q3 2022\n\n**Segment Performance (Q3 2023):**\n- North America: Sales up 11% to $87.9 billion; operating income of $4.3 billion (vs. $0.4 billion loss in Q3 2022)\n- International: Sales up 16% to $32.1 billion; operating loss of $0.1 billion (improved from $2.5 billion loss)\n- AWS: Sales up 12% to $23.1 billion; operating income of $7.0 billion (vs. $5.4 billion in Q3 2022)\n\n**Cash Flow (trailing twelve "
+}

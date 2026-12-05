@@ -1,0 +1,19 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DsAgentBucketReadWrite",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListBucket",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::ds-agent-${ACCOUNT_ID}-*",
+        "arn:aws:s3:::ds-agent-${ACCOUNT_ID}-*/*"
+      ]
+    }
+  ]
+}

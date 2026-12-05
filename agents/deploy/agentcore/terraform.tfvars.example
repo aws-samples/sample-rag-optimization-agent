@@ -1,0 +1,60 @@
+# =============================================================================
+# DS Agent — Terraform Variables (copy to user-terraform.tfvars and fill in)
+# =============================================================================
+
+aws_region     = "us-east-1"
+aws_profile    = ""  # Leave empty for env var credentials
+aws_account_id = ""  # Your AWS account ID
+
+# AgentCore execution role (must already exist — see setup-iam-role.sh)
+execution_role_arn = "arn:aws:iam::ACCOUNT:role/ds-agent-agentcore-role"
+
+environment = "dev"
+
+# Container image. Do NOT set image_tag here: deploy.sh passes it per apply, and a value pinned in
+# this file silently overrides it, which is how a stale tag rolls the deployed image backwards.
+ecr_repository_name = "ds-agent"
+
+# Aurora PostgreSQL
+aurora_master_username = "ds_agent_admin"
+aurora_min_capacity    = 0.5
+aurora_max_capacity    = 4
+
+# Pipeline defaults
+max_experiments = 30
+log_level       = "INFO"
+
+# Default data paths (optional — can be set per session via chat)
+data_source  = ""
+ground_truth = ""
+
+# --- Quick Suite Integration (OAuth + Gateway) ---
+# See docs/JWT_AUTH_SETUP.md for the full OIDC configuration guide.
+
+# Enable JWT authorizer on Runtime (Gateway authenticates with OIDC JWT).
+# Defaults to true: a deploy without JWT is SigV4-only and collapses every caller
+# onto one identity. Set the OIDC values below, or set this false to opt out knowingly.
+enable_jwt_auth = true
+
+# OIDC configuration (works with any OIDC-conformant provider).
+# Simplest: set oidc_issuer_url and the endpoints are derived from it.
+# Provider-agnostic: leave oidc_issuer_url empty and set the full URLs from your
+# provider's discovery document in the override block below instead.
+oidc_issuer_url              = ""         # e.g. "https://YOUR_OIDC_ISSUER"
+oidc_auth_server_id          = "default"  # authorization server id (provider-specific)
+gateway_client_id            = ""         # Client ID for Gateway→Runtime auth (used in Runtime jwt_allowed_clients)
+quicksuite_client_id         = ""         # Client ID for QuickSuite→Gateway auth
+
+# Optional explicit OIDC endpoint overrides — set these to the exact URLs from your
+# provider's discovery document to avoid assuming any provider-specific URL shape.
+# Leave empty to derive them from oidc_issuer_url / oidc_auth_server_id.
+# oidc_discovery_url          = ""         # {issuer}/.well-known/openid-configuration
+# oidc_issuer                 = ""
+# oidc_authorization_endpoint = ""
+# oidc_token_endpoint         = ""
+oidc_allowed_audience        = ["api://default"]  # JWT audience your provider issues
+
+# AgentCore Gateway (sits between Quick Suite and Runtime). Defaults to true.
+enable_gateway      = true
+gateway_name        = "ds-agent-gateway"
+gateway_description = "DS Agent MCP Gateway — Quick Suite entry point (OIDC JWT inbound)"

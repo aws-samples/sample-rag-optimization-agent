@@ -1,0 +1,37 @@
+# Every requirement below resolves from public PyPI, so this file installs outside Amazon.
+
+# AWS Dependencies
+boto3>=1.34.0
+botocore>=1.34.0
+
+# Core Dependencies
+pydantic>=2.10.4
+
+# DSPy — Prompt optimization (Phase 2, Step 4C)
+# Pinned: dspy 3.4.0 breaks `import litellm` after `import dspy` with litellm 1.95.0
+# (circular import in openai._models). Keep 3.3.1 until a version on the approved list is chosen.
+dspy==3.3.1
+
+# litellm — pinned: the observability substrate uses litellm.cost_per_token for the
+# bundled Bedrock price map, so the price set must be reproducible (version is stamped
+# into observability.json). 1.95.0 prices the Sonnet 4.5 / Haiku 4.5 models we use.
+litellm==1.95.0
+
+# Bayesian optimization (Phase 3)
+scikit-optimize>=0.10.0
+numpy
+
+# Results Agent — Score progression chart (Phase 4)
+matplotlib>=3.7
+
+# MCP Client Dependencies (for agent-to-MCP-server communication)
+nest-asyncio>=1.6.0
+
+# MCP Server Dependencies (AgentCore deployment)
+fastmcp>=3.4.4
+uvicorn>=0.23.0
+
+# Notebook Dependencies
+python-dotenv>=1.2.2
+jupyter>=1.0.0
+ipykernel>=6.0.0

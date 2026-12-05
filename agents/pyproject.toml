@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds-agent"
+version = "1.0.0"
+description = "DS Agent — RAG Optimization Pipeline CLI"
+requires-python = ">=3.11"
+dependencies = [
+    "strands-agents>=1.45",
+    "pydantic>=2.0",
+    "boto3>=1.28",
+]
+
+[project.scripts]
+ds = "ds_agent.ds_dispatcher:main"
+ds-chat = "ds_agent.ds_chat:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # bugbear
+    "D",      # pydocstyle
+    "ANN",    # annotations
+]
+ignore = [
+    "D100",   # missing docstring in public module (too noisy for now)
+    "D104",   # missing docstring in public package
+    "D203",   # conflicts with D211 (no-blank-line-before-class)
+    "D213",   # conflicts with D212 (multi-line-summary-first-line)
+    "ANN401", # Dynamically typed expressions (typing.Any) are disallowed
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D", "ANN"]  # No docstring/annotation enforcement in tests

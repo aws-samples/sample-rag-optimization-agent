@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PassKbAndEvalExecutionRoles",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::${ACCOUNT_ID}:role/ds-agent-kb-execution-*",
+        "arn:aws:iam::${ACCOUNT_ID}:role/ds-agent-eval-execution-*"
+      ]
+    }
+  ]
+}

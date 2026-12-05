@@ -1,0 +1,76 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BedrockModelInvokeScoped",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream",
+        "bedrock:CountTokens",
+        "bedrock:GetInferenceProfile"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:*::foundation-model/*",
+        "arn:aws:bedrock:*:${ACCOUNT_ID}:inference-profile/*"
+      ]
+    },
+    {
+      "Sid": "BedrockKbAndDataSourceManagementScoped",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateKnowledgeBase",
+        "bedrock:DeleteKnowledgeBase",
+        "bedrock:GetKnowledgeBase",
+        "bedrock:CreateDataSource",
+        "bedrock:DeleteDataSource",
+        "bedrock:GetDataSource",
+        "bedrock:StartIngestionJob",
+        "bedrock:GetIngestionJob"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:${AWS_REGION}:${ACCOUNT_ID}:knowledge-base/*",
+        "arn:aws:bedrock:${AWS_REGION}:${ACCOUNT_ID}:data-source/*"
+      ]
+    },
+    {
+      "Sid": "BedrockEvaluationJobScoped",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:CreateEvaluationJob",
+        "bedrock:GetEvaluationJob"
+      ],
+      "Resource": "arn:aws:bedrock:${AWS_REGION}:${ACCOUNT_ID}:evaluation-job/*"
+    },
+    {
+      "Sid": "BedrockKnowledgeBaseRetrieveScoped",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:Retrieve",
+        "bedrock:RetrieveAndGenerate"
+      ],
+      "Resource": "arn:aws:bedrock:${AWS_REGION}:${ACCOUNT_ID}:knowledge-base/*"
+    },
+    {
+      "Sid": "BedrockReadsAndListsRequireStar",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:ListKnowledgeBases",
+        "bedrock:ListIngestionJobs",
+        "bedrock:ListInferenceProfiles",
+        "bedrock:InvokeDataAutomationAsync",
+        "bedrock:GetDataAutomationStatus"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "BedrockAgentCoreRuntimeListNoResourceScope",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock-agentcore:GetAgentRuntime",
+        "bedrock-agentcore:ListAgentRuntimes"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
