@@ -17,7 +17,7 @@ dspy==3.3.1
 # litellm — pinned: the observability substrate uses litellm.cost_per_token for the
 # bundled Bedrock price map, so the price set must be reproducible (version is stamped
 # into observability.json). 1.95.0 prices the Sonnet 4.5 / Haiku 4.5 models we use.
-litellm==1.95.0
+litellm==1.109.0
 
 # Bayesian optimization
 scikit-optimize>=0.10.0
